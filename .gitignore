@@ -1,0 +1,49 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Env and secrets
+.env
+.env.local
+*.pem
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+**/__pycache__/
+
+# Streamlit / Netlify / local
+.streamlit/secrets.toml
+.netlify/
+
+# Data and generated reports (do not commit business extracts)
+data/samples/*
+!data/samples/.gitkeep
+*.xlsx
+*.xls
+!docs/**/*.xlsx
+Analiz_*.xlsx
+
+# Temporary helpers / patches
+_source_km_decoded.py
+_patch_*.py
+*.log
