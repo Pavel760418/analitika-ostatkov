@@ -9,6 +9,31 @@
 > (облачный агент усилил локальную основу `commerce-ai-owner-offer` по всем GitHub-репозиториям Pavel760418).  
 > Здесь нет боевых данных магазинов, паролей и персональных выгрузок.
 
+
+## Ссылка для собственника (открывается на телефоне)
+
+**Готовый слайд-дек:** `offer/presentation/index.html` (9 экранов).
+
+### Сейчас (без настройки, работает сразу)
+
+Откройте / отправьте эту ссылку — рендерит HTML в браузере Android / iPhone / Windows:
+
+https://htmlpreview.github.io/?https://github.com/Pavel760418/analitika-ostatkov/blob/main/offer/presentation/index.html
+
+One-pager:
+
+https://htmlpreview.github.io/?https://github.com/Pavel760418/analitika-ostatkov/blob/main/offer/presentation/summary.html
+
+### Постоянная красивая ссылка (GitHub Pages)
+
+После включения Pages в настройках репозитория:
+
+https://pavel760418.github.io/analitika-ostatkov/offer/
+
+Как включить один раз: GitHub → репозиторий → Settings → Pages → Source: **GitHub Actions** → сохранить.
+Workflow уже добавлен: `.github/workflows/pages.yml`.
+
+
 ## Что открыть собственнику
 
 1. **Презентация (основное):** [presentation/index.html](presentation/index.html)  
