@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Коммерческая аналитика и AI-агенты — предложение собственнику</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1c2420;
+      --muted: #5a675f;
+      --line: rgba(28, 36, 32, 0.12);
+      --accent: #1f6b4f;
+      --accent-deep: #154a37;
+      --gold: #9a7040;
+      --bg: #f2f4f1;
+      --bg-soft: #e7ece8;
+      --panel: rgba(255, 255, 255, 0.72);
+      --panel-strong: #ffffff;
+      --ok: #1f6b4f;
+      --warn: #9a7040;
+      --shadow: 0 18px 50px rgba(28, 36, 32, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(900px 420px at 8% -8%, rgba(31, 107, 79, 0.14), transparent 55%),
+        radial-gradient(700px 380px at 100% 0%, rgba(154, 112, 64, 0.12), transparent 50%),
+        linear-gradient(165deg, #f7f8f5 0%, var(--bg) 42%, var(--bg-soft) 100%);
+      background-attachment: fixed;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      z-index: 40;
+      background: transparent;
+    }
+    .progress > i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+    }
+
+    .nav {
+      position: fixed;
+      right: max(12px, env(safe-area-inset-right));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 30;
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      max-width: min(56vw, 280px);
+      justify-content: flex-end;
+    }
+    .nav a {
+      width: 1.55rem;
+      height: 1.55rem;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.68rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(8px);
+    }
+    .nav a[aria-current="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .slide {
+      min-height: 100svh;
+      padding:
+        clamp(1.5rem, 4vw, 3.5rem)
+        clamp(1.15rem, 4vw, 4.5rem)
+        clamp(4.5rem, 8vw, 5.5rem);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: auto -12% -28% auto;
+      width: min(48vw, 380px);
+      height: min(48vw, 380px);
+      background: radial-gradient(circle, rgba(31,107,79,0.08), transparent 68%);
+      pointer-events: none;
+    }
+    .inner {
+      position: relative;
+      z-index: 1;
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      animation: rise 0.55s ease both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+      color: var(--accent-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .brand::before {
+      content: "";
+      width: 1.6rem;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1, h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.9rem;
+      max-width: 16ch;
+    }
+    h1 { font-size: clamp(2rem, 6.2vw, 3.35rem); }
+    h2 { font-size: clamp(1.55rem, 4.6vw, 2.55rem); }
+
+    .lead {
+      margin: 0;
+      max-width: 42rem;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 2.1vw, 1.22rem);
+      line-height: 1.55;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.35rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .chip.gold {
+      border-color: rgba(154,112,64,0.35);
+      color: var(--gold);
+      background: rgba(154,112,64,0.08);
+    }
+
+    .grid {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1.35rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.05rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .card strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+    .card span, .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+    .card .tag {
+      display: inline-block;
+      margin-bottom: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .levels {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1.35rem;
+    }
+    @media (min-width: 820px) {
+      .levels { grid-template-columns: repeat(3, 1fr); }
+    }
+    .level {
+      background: var(--panel-strong);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.15rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .level::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--accent);
+    }
+    .level:nth-child(2)::before { background: #2f7f62; }
+    .level:nth-child(3)::before { background: var(--gold); }
+    .level h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+    }
+    .level p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .level ul {
+      margin: 0.65rem 0 0;
+      padding-left: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .flow {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1.35rem;
+    }
+    @media (min-width: 760px) {
+      .flow {
+        grid-template-columns: repeat(4, 1fr);
+        align-items: stretch;
+      }
+    }
+    .flow .card {
+      counter-increment: step;
+      position: relative;
+      padding-top: 2.4rem;
+    }
+    .flow { counter-reset: step; }
+    .flow .card::before {
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 0.9rem;
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .price-box {
+      margin-top: 1.4rem;
+      padding: 1.25rem 1.35rem;
+      border-radius: calc(var(--radius) + 4px);
+      background:
+        linear-gradient(135deg, rgba(31,107,79,0.1), rgba(154,112,64,0.08)),
+        var(--panel-strong);
+      border: 1px solid rgba(31,107,79,0.22);
+      box-shadow: var(--shadow);
+      max-width: 36rem;
+    }
+    .price-box .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      margin-bottom: 0.35rem;
+    }
+    .price-box .amount {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .price-box .amount span {
+      font-size: 0.42em;
+      font-family: "DM Sans", sans-serif;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .price-box .desc {
+      margin: 0.7rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    ul.clean {
+      margin: 1.1rem 0 0;
+      padding: 0;
+      list-style: none;
+      max-width: 44rem;
+    }
+    ul.clean li {
+      position: relative;
+      padding: 0.55rem 0 0.55rem 1.45rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      line-height: 1.45;
+      font-size: 1rem;
+    }
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1rem;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .note {
+      margin-top: 1.1rem;
+      max-width: 42rem;
+      color: #6b776f;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.4rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.15rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 24px rgba(31,107,79,0.22);
+    }
+    .btn.ghost {
+      background: transparent;
+      color: var(--accent-deep);
+      box-shadow: none;
+    }
+
+    .footer-meta {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: #7a867e;
+    }
+
+    @media (max-width: 700px) {
+      .nav { display: none; }
+      h1, h2 { max-width: 100%; }
+      .slide {
+        padding-bottom: 3.2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .inner { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <nav class="nav" aria-label="Слайды">
+    <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a>
+    <a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a><a href="#s9">9</a>
+  </nav>
+
+  <!-- 1 -->
+  <section class="slide" id="s1" data-title="Роль">
+    <div class="inner">
+      <div class="brand">Предложение собственнику</div>
+      <h1>Коммерческая аналитика и AI-агенты как усиление коммерческого директора</h1>
+      <p class="lead">Беру на себя аналитическую функцию по коммерции и продажам: заказ, остатки, маржа, цены, потери — и автоматизирую рутину прикладными AI-агентами.</p>
+      <div class="chips">
+        <span class="chip">Удалённо</span>
+        <span class="chip">Усиление КД, не конкуренция</span>
+        <span class="chip gold">150&nbsp;000&nbsp;₽ / мес</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" id="s2" data-title="Задачи">
+    <div class="inner">
+      <div class="brand">Что закрываю</div>
+      <h2>Задачи бизнеса, которые беру на себя</h2>
+      <p class="lead">Не «ещё отчёты». Контур решений по деньгам в товаре и коммерции.</p>
+      <div class="grid">
+        <div class="card"><strong>Заказ поставщикам</strong><span>Что заказать, сколько, где риск пустой полки или перетарки.</span></div>
+        <div class="card"><strong>Остатки и неликвиды</strong><span>Без движения, излишек, оборачиваемость, потенциал возврата.</span></div>
+        <div class="card"><strong>Цены и маржа</strong><span>Сценарии наценки, сравнение с рынком, контроль доходности.</span></div>
+        <div class="card"><strong>Категории и выкладка</strong><span>KPI категории, ABC, запас, бюджет закупок, метрики выкладки.</span></div>
+        <div class="card"><strong>Потери и списания</strong><span>Раннее выявление системных потерь и приоритеты действий.</span></div>
+        <div class="card"><strong>Cash flow-риски</strong><span>Снижение кассового давления через корректный заказ и сток.</span></div>
+      </div>
+      <p class="note">Монитор кассового разрыва «из коробки» и отдельный ROI «руб/метр» — этапы развития после базового контура, не обещание первого дня.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" id="s3" data-title="КД">
+    <div class="inner">
+      <div class="brand">Усиление коммерческого директора</div>
+      <h2>Я усиливаю КД — считаю, приоритизирую, автоматизирую</h2>
+      <p class="lead">Коммерческий директор принимает решения. Я готовлю ясный контур: где риск, что делать, что проверить на следующей неделе.</p>
+      <div class="levels">
+        <div class="level">
+          <h3>Оперативный</h3>
+          <p>SKU, заказ, остатки, цены, списания, неликвиды.</p>
+          <ul>
+            <li>список действий</li>
+            <li>фильтры по риску</li>
+            <li>Excel для закупки</li>
+          </ul>
+        </div>
+        <div class="level">
+          <h3>Аналитический</h3>
+          <p>KPI, сегменты, BI, ABC, контроль рисков, прогнозы.</p>
+          <ul>
+            <li>очаги по категориям</li>
+            <li>сценарии цены/маржи</li>
+            <li>диагностика данных</li>
+          </ul>
+        </div>
+        <div class="level">
+          <h3>Управленческий</h3>
+          <p>Решения по марже, запасам, политике, cash-риску.</p>
+          <ul>
+            <li>приоритеты недели</li>
+            <li>язык для собственника</li>
+            <li>контроль эффекта</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" id="s4" data-title="AI">
+    <div class="inner">
+      <div class="brand">AI-агенты</div>
+      <h2>Что дают AI-агенты бизнесу</h2>
+      <p class="lead">Не «ИИ ради ИИ». Агенты закрывают значительную часть аналитической и операционной нагрузки под конкретный процесс.</p>
+      <ul class="clean">
+        <li>Собирают и нормализуют выгрузки продаж / остатков / прайсов</li>
+        <li>Считают заказ, риски, сегменты, сценарии цены и маржи</li>
+        <li>Выдают приоритеты действий для КД, а не «20 листов таблиц»</li>
+        <li>Повторяют цикл каждую неделю — без ручного пересбора с нуля</li>
+        <li>Масштабируются на новые процессы: от ассортимента до e-com аудита</li>
+      </ul>
+      <div class="chips" style="margin-top:1.4rem">
+        <span class="chip">Человек утверждает</span>
+        <span class="chip">Агент готовит решение</span>
+        <span class="chip">Ритуал контроля</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" id="s5" data-title="Модули">
+    <div class="inner">
+      <div class="brand">Уже умею делать</div>
+      <h2>Направления, которые уже можно автоматизировать</h2>
+      <p class="lead">Подтверждено рабочими GitHub-проектами и прикладными модулями — не слайдами «о возможностях».</p>
+      <div class="grid">
+        <div class="card"><span class="tag">Заказ</span><strong>Автозаказ / прогноз</strong><span>ABC, потребность, риски OOS / перетарки / dead stock, лист заказа поставщику.</span></div>
+        <div class="card"><span class="tag">Остатки</span><strong>Здоровье стока</strong><span>Без движения, излишек, оборачиваемость, потенциал возврата, управленческие выводы.</span></div>
+        <div class="card"><span class="tag">Категории</span><strong>Category BI</strong><span>Маржа, запас, ABC, план закупок, метрики выкладки.</span></div>
+        <div class="card"><span class="tag">Цены</span><strong>Ценовые сценарии</strong><span>Наценка, конкуренты, Dashboard, стресс-сценарии.</span></div>
+        <div class="card"><span class="tag">Управление</span><strong>War Room / P&amp;L</strong><span>KPI для собственника и коммерции, drill-down, action layer.</span></div>
+        <div class="card"><span class="tag">E-com</span><strong>Юнит-экономика / аудит</strong><span>Доходность канала, риски кабинета, план действий.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" id="s6" data-title="Эффект">
+    <div class="inner">
+      <div class="brand">Эффект</div>
+      <h2>Деньги и управляемость</h2>
+      <div class="grid">
+        <div class="card"><strong>Собственник получает</strong><span>Прозрачность коммерции, меньше замороженного капитала, раньше видны потери, понятный ритм решений.</span></div>
+        <div class="card"><strong>Коммерческий директор получает</strong><span>Приоритеты недели, меньше ручной аналитики, усиление команды без найма штата «с нуля».</span></div>
+      </div>
+      <ul class="clean">
+        <li>Корректнее заказ → лучше наличие и продажи</li>
+        <li>Меньше избыточных запасов и неликвидов</li>
+        <li>Выше управляемость маржой и ценой</li>
+        <li>Раньше списания и потери → меньше «сюрпризов»</li>
+        <li>Ниже риск кассового давления через сток и заказ</li>
+        <li>Быстрее решения без технического шума</li>
+      </ul>
+      <p class="note">Конкретные проценты и рубли эффекта фиксируем только после пилота на ваших данных.</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" id="s7" data-title="Формат">
+    <div class="inner">
+      <div class="brand">Формат сотрудничества</div>
+      <h2>Как работаем вместе</h2>
+      <div class="flow">
+        <div class="card"><strong>Данные</strong><span>Выгрузки продаж, остатков, прайсов.</span></div>
+        <div class="card"><strong>Расчёт</strong><span>AI/BI-контур: качество → модели → приоритеты.</span></div>
+        <div class="card"><strong>Решение КД</strong><span>Заказать / сократить / вернуть / разобрать.</span></div>
+        <div class="card"><strong>Контроль</strong><span>Эффект на следующем цикле.</span></div>
+      </div>
+      <div class="grid" style="margin-top:1.1rem">
+        <div class="card"><strong>Входит</strong><span>Регулярный аналитический контур, развитие AI-агентов, интерпретация для решений КД и короткая витрина для собственника.</span></div>
+        <div class="card"><strong>Модель</strong><span>Удалённо, ежемесячно, в операционной связке с коммерческим директором.</span></div>
+        <div class="card"><strong>Старт 30 дней</strong><span>Неделя 1 — данные и 1–2 контура. Недели 2–3 — заказ + остатки. Неделя 4 — управленческий ритм.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" id="s8" data-title="Стоимость">
+    <div class="inner">
+      <div class="brand">Стоимость</div>
+      <h2>Формат, который окупается управляемостью</h2>
+      <p class="lead">Это не ставка «аналитика за таблицы». Это функция: аналитика коммерции + AI-агенты + решения для КД.</p>
+      <div class="price-box">
+        <div class="label">Ежемесячное сотрудничество</div>
+        <div class="amount">150&nbsp;000&nbsp;₽ <span>/ месяц</span></div>
+        <p class="desc">Удалённо. В связке с коммерческим директором. С фокусом на заказ, остатки, маржу и автоматизацию рутины.</p>
+      </div>
+      <ul class="clean">
+        <li>Дешевле хаоса ошибок заказа и замороженного стока</li>
+        <li>Дешевле держать всю аналитику вручную на КД</li>
+        <li>Быстрее запуск: модули уже есть, адаптируем под ваш контур</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" id="s9" data-title="Старт">
+    <div class="inner">
+      <div class="brand">Следующий шаг</div>
+      <h2>Пилот на контуре «заказ + остатки»</h2>
+      <p class="lead">Запускаем первый месяц: еженедельный выход для коммерческого директора и короткая витрина рисков капитала в товаре для собственника.</p>
+      <div class="cta-row">
+        <a class="btn" href="#s8">Обсудить старт</a>
+        <span class="chip">Готов работать удалённо</span>
+      </div>
+      <div class="grid" style="margin-top:1.2rem">
+        <div class="card"><strong>На встрече</strong><span>Выбираем 1–2 контура максимальной денежной отдачи и согласуем ритм с КД.</span></div>
+        <div class="card"><strong>Честно</strong><span>Не обещаю фантастический % без ваших данных. Обещаю ясный контур решений и рабочую автоматизацию.</span></div>
+      </div>
+      <p class="footer-meta">Доказательная база: рабочие GitHub-модули по заказу, остаткам, category BI, ценам, war room и e-com аналитике.</p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const slides = [...document.querySelectorAll(".slide")];
+      const links = [...document.querySelectorAll(".nav a")];
+      const bar = document.getElementById("bar");
+
+      function setCurrent() {
+        const y = window.scrollY + window.innerHeight * 0.35;
+        let idx = 0;
+        slides.forEach((s, i) => {
+          if (s.offsetTop <= y) idx = i;
+        });
+        links.forEach((a, i) => a.setAttribute("aria-current", i === idx ? "true" : "false"));
+        const p = (window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        bar.style.width = Math.min(100, Math.max(0, p)) + "%";
+      }
+
+      window.addEventListener("scroll", setCurrent, { passive: true });
+      window.addEventListener("resize", setCurrent);
+      setCurrent();
+
+      window.addEventListener("keydown", (e) => {
+        const y = window.scrollY + window.innerHeight * 0.35;
+        let idx = 0;
+        slides.forEach((s, i) => { if (s.offsetTop <= y) idx = i; });
+        if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+          e.preventDefault();
+          slides[Math.min(slides.length - 1, idx + 1)]?.scrollIntoView({ behavior: "smooth" });
+        }
+        if (e.key === "ArrowUp" || e.key === "PageUp") {
+          e.preventDefault();
+          slides[Math.max(0, idx - 1)]?.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

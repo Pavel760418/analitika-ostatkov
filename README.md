@@ -157,6 +157,15 @@ git push -u origin main
 
 ---
 
+## Предложение собственнику
+
+Краткая HTML-презентация и сопроводительные материалы по формату  
+«коммерческая аналитика + AI-агенты» (150 000 ₽/мес): каталог [`offer/`](offer/).
+
+- Презентация: [`offer/presentation/index.html`](offer/presentation/index.html)
+- One-pager: [`offer/presentation/summary.html`](offer/presentation/summary.html)
+- Текст для отправки: [`offer/OWNER_MESSAGE.md`](offer/OWNER_MESSAGE.md)
+
 ## License
 
 MIT — см. `LICENSE`.
