@@ -19,7 +19,8 @@
 Формат: удалённо, в связке с коммерческим директором.  
 Стоимость: 150 000 ₽ в месяц.
 
-Презентация: [ВСТАВИТЬ_ССЫЛКУ_НА_presentation/index.html]
+Презентация:
+https://htmlpreview.github.io/?https://github.com/Pavel760418/analitika-ostatkov/blob/main/offer/presentation/index.html
 
 Предлагаю обсудить пилот на контуре «заказ + остатки» — за 30 дней будет понятный ритм решений для КД и короткая витрина рисков для вас.
 
@@ -44,7 +45,7 @@
 Предлагаемый старт — пилотный месяц на контуре «заказ + остатки».
 
 Презентация:
-https://htmlpreview.github.io/?https://github.com/Pavel760418/analitika-ostatkov/blob/cursor/owner-offer-presentation-f829/offer/presentation/index.html
+https://htmlpreview.github.io/?https://github.com/Pavel760418/analitika-ostatkov/blob/main/offer/presentation/index.html
 
 Готов обсудить удобное время для короткого созвона.
 

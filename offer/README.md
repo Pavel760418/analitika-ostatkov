@@ -18,11 +18,11 @@
 
 Откройте / отправьте эту ссылку — рендерит HTML в браузере Android / iPhone / Windows:
 
-https://htmlpreview.github.io/?https://github.com/Pavel760418/analitika-ostatkov/blob/cursor/owner-offer-presentation-f829/offer/presentation/index.html
+https://htmlpreview.github.io/?https://github.com/Pavel760418/analitika-ostatkov/blob/main/offer/presentation/index.html
 
 One-pager:
 
-https://htmlpreview.github.io/?https://github.com/Pavel760418/analitika-ostatkov/blob/cursor/owner-offer-presentation-f829/offer/presentation/summary.html
+https://htmlpreview.github.io/?https://github.com/Pavel760418/analitika-ostatkov/blob/main/offer/presentation/summary.html
 
 ### Постоянная красивая ссылка (GitHub Pages)
 
