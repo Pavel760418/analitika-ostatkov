@@ -43,7 +43,8 @@
 
 Предлагаемый старт — пилотный месяц на контуре «заказ + остатки».
 
-Презентация во вложении / по ссылке: [ВСТАВИТЬ_ССЫЛКУ]
+Презентация:
+https://htmlpreview.github.io/?https://github.com/Pavel760418/analitika-ostatkov/blob/cursor/owner-offer-presentation-f829/offer/presentation/index.html
 
 Готов обсудить удобное время для короткого созвона.
 
